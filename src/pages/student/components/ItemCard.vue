@@ -369,12 +369,21 @@ onUnmounted(() => {
             <v-icon size="48" color="grey-lighten-1"
               >mdi-message-outline</v-icon
             >
-            <div class="text-body-1 text-grey-darken-1 mt-2">
-              Start the conversation by sending a message
-            </div>
-            <div class="text-caption text-grey-darken-2">
-              Describe the item or ask questions to verify ownership
-            </div>
+            <v-alert
+              type="info"
+              variant="tonal"
+              class="mt-4 text-left"
+              border="start"
+            >
+              <div class="text-subtitle-1 font-weight-bold mb-1">
+                Send ownership details first
+              </div>
+              <div class="text-body-2">
+                Please avoid messages like "hi" or "hello." Start by describing
+                the item, when you noticed it was missing, where you may have
+                lost it, and any unique details only the owner would know.
+              </div>
+            </v-alert>
           </div>
 
           <!-- Messages -->
