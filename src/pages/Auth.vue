@@ -159,47 +159,6 @@ const isDarkMode = computed(() => {
           </div>
         </v-fade-transition>
 
-        <!-- Additional Options -->
-        <v-card class="mt-4" variant="text">
-          <v-card-text class="text-center">
-            <v-divider class="mb-4" />
-            <div class="text-body-2 text-medium-emphasis mb-2 white-text">
-              Or continue with
-            </div>
-            <!-- Social Login Options (static) -->
-            <v-row no-gutters justify="center">
-              <v-col cols="auto">
-                <v-btn
-                  variant="outlined"
-                  color="light"
-                  size="small"
-                  disabled
-                  class="mx-1"
-                >
-                  <v-icon start>mdi-google</v-icon>
-                  Google
-                </v-btn>
-              </v-col>
-              <v-col cols="auto">
-                <v-btn
-                  variant="outlined"
-                  color="light"
-                  size="small"
-                  disabled
-                  class="mx-1"
-                >
-                  <v-icon start>mdi-github</v-icon>
-                  GitHub
-                </v-btn>
-              </v-col>
-            </v-row>
-
-            <div class="text-caption text-medium-emphasis mt-2 white-text">
-              Social login coming soon
-            </div>
-          </v-card-text>
-        </v-card>
-
         <!-- Toggle Mode Button (static) -->
         <v-card class="mx-auto mt-2" variant="text">
           <v-card-actions class="justify-center">
