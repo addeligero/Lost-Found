@@ -42,11 +42,11 @@
 
     <!-- Dynamic Footer Selection -->
     <OuterFooter
-      v-if="data?.ui?.footerComponent === '1'"
+      v-if="data?.ui?.showFooter && data?.ui?.footerComponent === '1'"
       :config="data?.ui"
     />
     <OuterFooter2
-      v-else-if="data?.ui?.footerComponent === '2'"
+      v-else-if="data?.ui?.showFooter && data?.ui?.footerComponent === '2'"
       :config="data?.ui"
     />
   </v-app>

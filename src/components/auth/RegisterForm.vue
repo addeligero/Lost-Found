@@ -1,6 +1,6 @@
 
 <script setup lang="ts">
-import { ref, reactive, computed, onMounted } from "vue";
+import { ref, reactive, computed } from "vue";
 import {
   requiredValidator,
   emailValidator,
@@ -10,7 +10,6 @@ import {
   getErrorMessage,
 } from "@/lib/validator";
 import { useAuthUserStore } from "@/stores/authUser";
-import { useUserRolesStore } from "@/stores/roles";
 import { useToast } from "vue-toastification";
 import { useRouter } from "vue-router";
 
@@ -21,9 +20,9 @@ const emit = defineEmits<{
 
 // Composables
 const authStore = useAuthUserStore();
-const rolesStore = useUserRolesStore();
 const toast = useToast();
 const router = useRouter();
+const CLAIMANT_ROLE_ID = 2;
 
 // Form refs and reactive data
 const formRef = ref();
@@ -39,26 +38,14 @@ const isLoading = computed(() => loading.value || authStore.loading);
 const registerForm = reactive({
   username: "",
   email: "",
-  role: undefined as number | undefined,
   password: "",
   confirmPassword: "",
-});
-
-// Computed properties for role options
-const roleOptions = computed(() => {
-  return rolesStore.roles
-    .filter(role => role.id !== 1) // Exclude admin role (role ID = 1)
-    .map(role => ({
-      title: role.title || 'Untitled Role',
-      value: role.id
-    }));
 });
 
 // Error handling
 const errors = reactive({
   username: "",
   email: "",
-  role: "",
   password: "",
   confirmPassword: "",
 });
@@ -67,7 +54,6 @@ const errors = reactive({
 const clearErrors = () => {
   errors.username = "";
   errors.email = "";
-  errors.role = "";
   errors.password = "";
   errors.confirmPassword = "";
 };
@@ -75,11 +61,6 @@ const clearErrors = () => {
 const handleRegister = async () => {
   if (!formValid.value) {
     toast.error("Please fill in all required fields correctly");
-    return;
-  }
-
-  if (!registerForm.role) {
-    toast.error("Please select a role");
     return;
   }
 
@@ -96,7 +77,7 @@ const handleRegister = async () => {
       registerForm.email,
       registerForm.password,
       registerForm.username,
-      registerForm.role
+      CLAIMANT_ROLE_ID
     );
 
     if (result.error) {
@@ -110,8 +91,6 @@ const handleRegister = async () => {
         errors.username = errorMessage;
       } else if (errorMessage.toLowerCase().includes("password")) {
         errors.password = errorMessage;
-      } else if (errorMessage.toLowerCase().includes("role")) {
-        errors.role = errorMessage;
       }
     } else {
       toast.success(
@@ -132,17 +111,11 @@ const handleRegister = async () => {
 const resetForm = () => {
   registerForm.username = "";
   registerForm.email = "";
-  registerForm.role = undefined;
   registerForm.password = "";
   registerForm.confirmPassword = "";
   clearErrors();
   formRef.value?.resetValidation();
 };
-
-// Load roles on component mount
-onMounted(async () => {
-  await rolesStore.fetchRoles();
-});
 
 // Expose methods for parent component
 defineExpose({
@@ -185,26 +158,6 @@ defineExpose({
               :error-messages="errors.email"
               prepend-inner-icon="mdi-email"
               class="mb-4"
-            />
-          </v-col>
-        </v-row>
-
-        <v-row no-gutters>
-          <v-col cols="12">
-            <v-select
-              v-model="registerForm.role"
-              label="Role"
-              variant="outlined"
-              density="comfortable"
-              :items="roleOptions"
-              :rules="[requiredValidator]"
-              :error-messages="errors.role"
-              prepend-inner-icon="mdi-account-group"
-              class="mb-4"
-              hint="Select your role in the organization"
-              persistent-hint
-              :loading="rolesStore.loading"
-              :disabled="rolesStore.loading"
             />
           </v-col>
         </v-row>
