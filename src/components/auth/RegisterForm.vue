@@ -93,12 +93,23 @@ const handleRegister = async () => {
         errors.password = errorMessage;
       }
     } else {
-      toast.success(
-        "Account created successfully! Please check your email to verify your account."
+      const loginResult = await authStore.signIn(
+        registerForm.email,
+        registerForm.password
       );
+
+      if (loginResult.error) {
+        const errorMessage = getErrorMessage(loginResult.error);
+        toast.success("Account created successfully!");
+        toast.error(errorMessage || "Please sign in with your new account.");
+        resetForm();
+        emit('switch-to-login');
+        return;
+      }
+
+      toast.success("Account created and signed in successfully!");
       resetForm();
-      // Switch back to login form after successful registration
-      emit('switch-to-login');
+      router.push("/home");
     }
   } catch (error: any) {
     toast.error(error.message || "An unexpected error occurred");
